@@ -1,7 +1,3 @@
-"""Automated checks for the web app and API.
-
-Start the API first (uvicorn api:app --port 8000), then run from the app/ folder:  python test_app.py
-"""
 from pathlib import Path
 
 import joblib
