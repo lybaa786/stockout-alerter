@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Prediction result</h2>
+<p><span class="badge {{ rec.level }}">{{ rec.level }} risk</span></p>
+<p>Model risk score for a serious stockout (8+ hours out of stock) in the next {{ horizon }} days:
+   <strong>{{ (probability * 100) | round(1) }}%</strong></p>
+<p style="color:#555;font-size:.85rem">Higher scores mean higher risk. The score is not a calibrated probability: on the held-out test period,
+   products scored Low had a stockout within {{ horizon }} days about 27% of the time, Medium about 43% and High about 66%.</p>
+<h3>Recommendation</h3>
+<p>{{ rec.action }}</p>
+{% if rec.quantity > 0 %}<p>Suggested order quantity: <strong>{{ rec.quantity }} units</strong>
+  (about {{ horizon }} days of demand plus a safety margin).</p>{% endif %}
+<p style="color:#666;font-size:.85rem">This is decision support from a model with modest accuracy (test AUC about 0.63). Staff should use their own judgement before ordering.</p>
+<h3>Inputs used</h3>
+<table>
+  {% for k, v in payload.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+</table>
+<a href="{{ url_for('index') }}"><button type="button">Check another product</button></a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Check a product's stockout risk</h2>
+<p>Enter today's figures for one product in one store. The model predicts whether a serious stockout (8+ hours out of stock) will happen in the next 3 days.</p>
+<form method="post" action="{{ url_for('predict') }}">
+  <div class="grid">
+    <label>Product category
+      <select name="category" required>
+        {% for c in categories %}<option value="{{ c }}">Category {{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Day of week
+      <select name="day_of_week">
+        {% for d in ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] %}
+        <option value="{{ loop.index0 }}">{{ d }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Month (1-12) <input name="month" type="number" min="1" max="12" value="11" required></label>
+    <label>Units sold today <input name="sale_amount" type="number" step="any" min="0" value="1.0" required></label>
+    <label>Units sold yesterday <input name="sales_lag1" type="number" step="any" min="0" value="1.0" required></label>
+    <label>Average daily units (last 7 days) <input name="sales_avg7" type="number" step="any" min="0" value="1.0" required></label>
+    <label>Share of last 7 days with a stockout (0-1) <input name="stockout_rate7" type="number" step="any" min="0" max="1" value="0.2" required></label>
+    <label>Hours out of stock today (0-16) <input name="stock_hour6_22_cnt" type="number" step="any" min="0" max="16" value="0" required></label>
+    <label>Price multiplier (1.0 = no discount) <input name="discount" type="number" step="any" min="0.01" max="1" value="1.0" required></label>
+    <label>Rainfall <input name="precpt" type="number" step="any" min="0" value="2.0" required></label>
+    <label>Average temperature <input name="avg_temperature" type="number" step="any" value="21" required></label>
+    <label>Average humidity (0-100) <input name="avg_humidity" type="number" step="any" min="0" max="100" value="74" required></label>
+    <label>Average wind level <input name="avg_wind_level" type="number" step="any" min="0" value="1.6" required></label>
+    <label>Holiday today?
+      <select name="holiday_flag"><option value="0">No</option><option value="1">Yes</option></select>
+    </label>
+    <label>Promotion running?
+      <select name="activity_flag"><option value="0">No</option><option value="1">Yes</option></select>
+    </label>
+  </div>
+  <button type="submit">Predict</button>
+</form>
+{% endblock %}
